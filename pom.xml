@@ -7,13 +7,15 @@
 	<artifactId>wildfly-tools</artifactId>
 	<version>4.6.0-SNAPSHOT</version>
 	<packaging>pom</packaging>
-	<name>WildFly Tools - Server Adapter for Eclipse 2026-06 / 2026-09 / 2026-12</name>
+	<name>WildFly Tools - Server Adapter for Eclipse 2026-09 / 2026-12</name>
 
 	<properties>
 		<tychoVersion>5.0.3</tychoVersion>
-		<targetEclipseVersion>4.40 (2026-06)</targetEclipseVersion>
+		<!-- 2026-09 is the baseline/minimum supported release and the target
+		     used to produce the single published update site. -->
+		<targetEclipseVersion>4.41 (2026-09)</targetEclipseVersion>
 		<targetJreVersion>21</targetJreVersion>
-		<eclipseReleaseName>2026-06</eclipseReleaseName>
+		<eclipseReleaseName>2026-09</eclipseReleaseName>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<maven.compiler.source>21</maven.compiler.source>
 		<maven.compiler.target>21</maven.compiler.target>
@@ -381,14 +383,6 @@
 	</build>
 
 	<profiles>
-		<profile>
-			<id>eclipse-2026-06</id>
-			<properties>
-				<targetEclipseVersion>4.40 (2026-06)</targetEclipseVersion>
-				<targetJreVersion>21</targetJreVersion>
-				<eclipseReleaseName>2026-06</eclipseReleaseName>
-			</properties>
-		</profile>
 		<profile>
 			<id>eclipse-2026-09</id>
 			<properties>

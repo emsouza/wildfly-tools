@@ -7,33 +7,73 @@ on:
     branches: [main, master]
   workflow_dispatch:
 
+env:
+  # Tycho 5.0.3 fails with Maven 3.10 ("Invalid Collect Request", see
+  # eclipse-tycho/tycho#6399). The fix is in 5.0.5, not released as of 2026-12.
+  # Once 5.0.5 is GA, bump tychoVersion and remove this pin.
+  MAVEN_VERSION: "3.9.9"
+
 jobs:
   build:
+    name: Eclipse ${{ matrix.release }} (JDK ${{ matrix.java }})
     runs-on: ubuntu-latest
+
+    strategy:
+      # Validate every supported target even if one of them fails.
+      fail-fast: false
+      matrix:
+        include:
+          # Baseline: compiled against the oldest supported release and used
+          # for the single published update site.
+          - release: "2026-09"
+            java: "21"
+          # Newer release: validated only; the published site still comes from
+          # the 2026-09 build above.
+          - release: "2026-12"
+            java: "25"
 
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Java 21
+      - name: Set up Java ${{ matrix.java }}
         uses: actions/setup-java@v4
         with:
-          java-version: 21
+          java-version: ${{ matrix.java }}
           distribution: temurin
           cache: maven
 
+      - name: Set up Maven 3.9.9
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="apache-maven-${MAVEN_VERSION}-bin.tar.gz"
+          base_url="https://archive.apache.org/dist/maven/maven-3/${MAVEN_VERSION}/binaries"
+          expected_sha512="a555254d6b53d267965a3404ecb14e53c3827c09c3b94b5678835887ab404556bfaf78dcfe03ba76fa2508649dca8531c74bca4d5846513522404d48e8c4ac8b"
+
+          curl -fsSLo "$RUNNER_TEMP/$archive" "$base_url/$archive"
+          actual_sha512="$(sha512sum "$RUNNER_TEMP/$archive" | cut -d' ' -f1)"
+          if [ "$actual_sha512" != "$expected_sha512" ]; then
+            echo "Checksum do Maven não confere." >&2
+            exit 1
+          fi
+
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/apache-maven-${MAVEN_VERSION}/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/apache-maven-${MAVEN_VERSION}/bin/mvn" -version
+
       - name: Build with Maven
-        run: mvn clean install -B
+        run: mvn clean install -B -Peclipse-${{ matrix.release }}
 
       - name: Upload p2 update site
         uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: p2-repository
+          name: p2-repository-${{ matrix.release }}
           path: site/target/repository/
 
       - name: Upload build ZIP
         uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: wildfly-tools-${{ github.sha }}
+          name: wildfly-tools-${{ matrix.release }}-${{ github.sha }}
           path: site/target/*.zip
