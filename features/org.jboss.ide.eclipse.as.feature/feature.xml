@@ -188,6 +188,14 @@
          unpack="false"/>
 
    <plugin
+         id="org.jboss.tools.foundation.security.linux"
+         download-size="0"
+         install-size="0"
+         version="4.6.0.qualifier"
+         os="linux"
+         fragment="true"/>
+
+   <plugin
          id="org.jboss.tools.common.jdt"
          download-size="0"
          install-size="0"

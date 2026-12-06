@@ -13,10 +13,18 @@ env:
   # Once 5.0.5 is GA, bump tychoVersion and remove this pin.
   MAVEN_VERSION: "3.9.9"
 
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     name: Eclipse ${{ matrix.release }} (JDK ${{ matrix.java }})
     runs-on: ubuntu-latest
+    timeout-minutes: 60
 
     strategy:
       # Validate every supported target even if one of them fails.
@@ -66,14 +74,12 @@ jobs:
 
       - name: Upload p2 update site
         uses: actions/upload-artifact@v4
-        if: always()
         with:
           name: p2-repository-${{ matrix.release }}
           path: site/target/repository/
 
       - name: Upload build ZIP
         uses: actions/upload-artifact@v4
-        if: always()
         with:
           name: wildfly-tools-${{ matrix.release }}-${{ github.sha }}
           path: site/target/*.zip

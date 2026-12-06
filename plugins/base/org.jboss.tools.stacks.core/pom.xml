@@ -13,10 +13,8 @@
 	<packaging>eclipse-plugin</packaging>
 
 	<properties>
-		<yaml.version>2.6</yaml.version>
-		<junit.version>4.10</junit.version>
+		<!-- This module needs the older logging API than the parent default. -->
 		<jboss.logging.version>3.1.2.GA</jboss.logging.version>
-		<stacks.version>1.0.3.Final</stacks.version>
 	</properties>
 	
 	<build>

@@ -13,12 +13,9 @@
 		<tychoVersion>5.0.3</tychoVersion>
 		<!-- 2026-09 is the baseline/minimum supported release and the target
 		     used to produce the single published update site. -->
-		<targetEclipseVersion>4.41 (2026-09)</targetEclipseVersion>
 		<targetJreVersion>21</targetJreVersion>
 		<eclipseReleaseName>2026-09</eclipseReleaseName>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-		<maven.compiler.source>21</maven.compiler.source>
-		<maven.compiler.target>21</maven.compiler.target>
 
 		<jbossdmr.version>1.4.1.Final</jbossdmr.version>
 		<jboss.logging.version>3.3.1.Final</jboss.logging.version>
@@ -36,14 +33,6 @@
 		<jboss.sasl.version>1.0.5.Final</jboss.sasl.version>
 		<stacks.client.version>1.0.3.Final</stacks.client.version>
 		<snakeyaml.version>2.6</snakeyaml.version>
-		<gson.version>2.10.1</gson.version>
-		<retrofit1.okhttp3.version>1.1.0</retrofit1.okhttp3.version>
-		<analytics.version>2.1.1</analytics.version>
-		<backo.version>1.0.0</backo.version>
-		<okhttp.version>4.9.3</okhttp.version>
-		<okio.version>3.3.0</okio.version>
-		<retrofit.version>1.9.0</retrofit.version>
-		<kotlin.version>1.8.22</kotlin.version>
 		<jolokia.version>2.6.0</jolokia.version>
 		<dom4j.version>2.2.0</dom4j.version>
 		<jaxen.version>1.2.0</jaxen.version>
@@ -58,17 +47,9 @@
 		<module>plugins/base/org.jboss.tools.foundation.ui</module>
 		<module>plugins/base/org.jboss.tools.common</module>
 		<module>plugins/base/org.jboss.tools.common.core</module>
-		<module>plugins/base/org.jboss.tools.common.el.core</module>
 		<module>plugins/base/org.jboss.tools.common.jdt</module>
 		<module>plugins/base/org.jboss.tools.common.jdt.debug</module>
 		<module>plugins/base/org.jboss.tools.common.jdt.debug.ui</module>
-		<module>plugins/base/org.jboss.tools.common.jdt.ui</module>
-		<module>plugins/base/org.jboss.tools.common.model</module>
-		<module>plugins/base/org.jboss.tools.common.model.ui.capabilities</module>
-		<module>plugins/base/org.jboss.tools.common.resref.core</module>
-		<module>plugins/base/org.jboss.tools.common.text.xml</module>
-		<module>plugins/base/org.jboss.tools.common.ui</module>
-		<module>plugins/base/org.jboss.tools.common.validation</module>
 		<module>plugins/base/org.jboss.tools.runtime.core</module>
 		<module>plugins/base/org.jboss.tools.runtime.ui</module>
 		<module>plugins/base/org.jboss.tools.stacks.core</module>
@@ -102,6 +83,9 @@
 		<module>plugins/jmx/org.jboss.tools.jmx.local</module>
 		<module>plugins/jmx/org.jboss.tools.jmx.jolokia</module>
 		<module>plugins/jmx/org.jboss.tools.jmx.jolokia.test</module>
+
+		<module>plugins/test/org.jboss.tools.wildfly.test</module>
+		<module>plugins/test/org.jboss.tools.archives.scanner.test</module>
 
 		<module>features/org.jboss.tools.foundation.license.feature</module>
 		<module>features/org.jboss.tools.stacks.core.feature</module>
@@ -225,51 +209,6 @@
 				<version>${snakeyaml.version}</version>
 			</dependency>
 			<dependency>
-				<groupId>com.google.code.gson</groupId>
-				<artifactId>gson</artifactId>
-				<version>${gson.version}</version>
-			</dependency>
-			<dependency>
-				<groupId>com.jakewharton.retrofit</groupId>
-				<artifactId>retrofit1-okhttp3-client</artifactId>
-				<version>${retrofit1.okhttp3.version}</version>
-			</dependency>
-			<dependency>
-				<groupId>com.segment.analytics.java</groupId>
-				<artifactId>analytics</artifactId>
-				<version>${analytics.version}</version>
-			</dependency>
-			<dependency>
-				<groupId>com.segment.analytics.java</groupId>
-				<artifactId>analytics-core</artifactId>
-				<version>${analytics.version}</version>
-			</dependency>
-			<dependency>
-				<groupId>com.segment.backo</groupId>
-				<artifactId>backo</artifactId>
-				<version>${backo.version}</version>
-			</dependency>
-			<dependency>
-				<groupId>com.squareup.okhttp3</groupId>
-				<artifactId>okhttp</artifactId>
-				<version>${okhttp.version}</version>
-			</dependency>
-			<dependency>
-				<groupId>com.squareup.okio</groupId>
-				<artifactId>okio-jvm</artifactId>
-				<version>${okio.version}</version>
-			</dependency>
-			<dependency>
-				<groupId>com.squareup.retrofit</groupId>
-				<artifactId>retrofit</artifactId>
-				<version>${retrofit.version}</version>
-			</dependency>
-			<dependency>
-				<groupId>org.jetbrains.kotlin</groupId>
-				<artifactId>kotlin-stdlib</artifactId>
-				<version>${kotlin.version}</version>
-			</dependency>
-			<dependency>
 				<groupId>org.jolokia</groupId>
 				<artifactId>jolokia-json</artifactId>
 				<version>${jolokia.version}</version>
@@ -287,11 +226,6 @@
 			<dependency>
 				<groupId>org.jolokia</groupId>
 				<artifactId>jolokia-core</artifactId>
-				<version>${jolokia.version}</version>
-			</dependency>
-			<dependency>
-				<groupId>org.jolokia</groupId>
-				<artifactId>jolokia-jsr160</artifactId>
 				<version>${jolokia.version}</version>
 			</dependency>
 			<dependency>
@@ -386,7 +320,6 @@
 		<profile>
 			<id>eclipse-2026-09</id>
 			<properties>
-				<targetEclipseVersion>4.41 (2026-09)</targetEclipseVersion>
 				<targetJreVersion>21</targetJreVersion>
 				<eclipseReleaseName>2026-09</eclipseReleaseName>
 			</properties>
@@ -394,7 +327,6 @@
 		<profile>
 			<id>eclipse-2026-12</id>
 			<properties>
-				<targetEclipseVersion>4.42 (2026-12)</targetEclipseVersion>
 				<targetJreVersion>25</targetJreVersion>
 				<eclipseReleaseName>2026-12</eclipseReleaseName>
 			</properties>

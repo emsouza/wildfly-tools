@@ -7,7 +7,7 @@ This is a Maven/Tycho-based Eclipse plugin project for WildFly server adapters. 
 ## Prerequisites
 
 - **Java 21+**
-- **Maven 3.8+**
+- **Maven 3.9.x** — Maven 3.10 currently breaks Tycho 5.0.3; use 3.9.9.
 - **No external target platform artifact needed** — the target platform definition is included in the project at `targetplatform/wildfly-tools-${eclipseReleaseName}.target` (2026-09 by default)
 
 ## Build Commands
@@ -94,7 +94,8 @@ wildfly-tools/
 │   ├── base/                  # Core foundation plugins
 │   ├── as/                    # Application Server plugins
 │   ├── archives/              # Archive handling plugins
-│   └── jmx/                   # JMX monitoring plugins
+│   ├── jmx/                   # JMX monitoring plugins
+│   └── test/                  # Unit test plugins
 ├── features/                  # Eclipse feature definitions
 └── site/                      # Update site (eclipse-repository)
 ```
@@ -134,7 +135,14 @@ mvn clean install
 
 - **Tycho version:** `5.0.3` (defined in parent POM property `tychoVersion`)
 - **Source encoding:** UTF-8 (configured via `project.build.sourceEncoding` in parent POM)
-- **Java compliance:** 21 (configured via `maven.compiler.source`/`target`)
+- **Java compliance:** 21, taken from `Bundle-RequiredExecutionEnvironment: JavaSE-21` in each `META-INF/MANIFEST.MF` (Tycho does not use `maven.compiler.*`)
+
+### Feature licenses
+
+Tycho 5.0.3 does not preserve the `license-feature` and
+`license-feature-version` attributes in the generated `feature.xml`. The license
+text declared in each `feature.properties` is still exported to p2
+(`df_LT.license`), which is what Eclipse shows during installation.
 
 ## IDE Import
 
@@ -147,7 +155,7 @@ mvn clean install
 For automated builds, ensure:
 - Network access to p2 repositories (Eclipse 2026-09/2026-12, m2e, etc.)
 - Java 21+ is used (the 2026-12 profile requires Java 25)
-- Maven 3.8+ is used
+- Maven 3.9.x is used (CI pins 3.9.9)
 
 The GitHub Actions workflow builds both targets as a validation matrix:
 2026-09 with JDK 21 (baseline, the published site) and 2026-12 with JDK 25

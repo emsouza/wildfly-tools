@@ -15,7 +15,7 @@ This project is a streamlined version of the original [JBoss Tools](https://gith
 ## Prerequisites
 
 - **Java 21+**
-- **Maven 3.8+**
+- **Maven 3.9.x** (Maven 3.10 currently breaks Tycho 5.0.3; use 3.9.9).
 
 ## Build
 

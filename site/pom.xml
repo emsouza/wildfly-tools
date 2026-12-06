@@ -10,10 +10,7 @@
   </parent>
 	
 	<groupId>org.jboss.tools</groupId>
-	<artifactId>server.site</artifactId>
+	<artifactId>wildfly-tools.site</artifactId>
 	
 	<packaging>eclipse-repository</packaging>
-	<properties>
-		<skipDeployToJBossOrg>false</skipDeployToJBossOrg>
-	</properties>
 </project>

@@ -14,10 +14,6 @@
 	<packaging>eclipse-plugin</packaging>
 	<name>org.jboss.tools.jmx.jolokia</name>
 
-	<properties>
-		<jolokia.client.version>2.6.0</jolokia.client.version>
-	</properties>
-
 	<build>
 		<plugins>
 			<plugin>

@@ -1,0 +1,10 @@
+WildFly Tools
+Copyright (c) Red Hat, Inc. and others.
+
+This project is derived from JBoss Tools
+(https://github.com/jbosstools/jbosstools-server) and is distributed under the
+Eclipse Public License 2.0. See LICENSE for the full license text.
+
+This project includes third-party libraries. Their licenses and notices are
+listed in the corresponding bundle manifests, about.html files, and license
+files shipped with the affected plugins.

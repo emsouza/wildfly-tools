@@ -1,0 +1,9 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: Archives Scanner Tests
+Bundle-SymbolicName: org.jboss.tools.archives.scanner.test;singleton:=true
+Bundle-Version: 4.6.0.qualifier
+Bundle-Vendor: Red Hat, Inc.
+Fragment-Host: org.jboss.tools.archives.scanner
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+Require-Bundle: org.junit;bundle-version="4.0.0"

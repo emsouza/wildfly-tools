@@ -19,8 +19,6 @@
 
 # Build / config
 *.MF text
-*.xml text
-*.properties text
 *.mxl text
 
 # Documentation

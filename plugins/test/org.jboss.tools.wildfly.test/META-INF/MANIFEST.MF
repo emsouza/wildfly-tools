@@ -1,0 +1,12 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: WildFly Tools Unit Tests
+Bundle-SymbolicName: org.jboss.tools.wildfly.test;singleton:=true
+Bundle-Version: 4.6.0.qualifier
+Bundle-Vendor: Red Hat, Inc.
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+Require-Bundle: org.junit;bundle-version="4.0.0",
+ org.eclipse.core.runtime,
+ org.eclipse.equinox.common,
+ org.jboss.tools.foundation.core,
+ org.jboss.ide.eclipse.as.wtp.core
