@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feature
       id="org.jboss.tools.foundation.license.feature"
-      label="JBoss Tools License feature"
+      label="WildFly Tools License"
       version="4.6.0.qualifier"
       provider-name="%providerName">
 
    <description url="http://www.jboss.org/tools">
-      JBoss Tools License feature
+      WildFly Tools License feature
    </description>
 
    <copyright>

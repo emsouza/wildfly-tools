@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <site>
 	<description>
-	To install these features, point Eclipse at this site.
+	To install WildFly Tools, point Eclipse at this site.
 	</description>
 
-	<category-def label="JBoss Tools Server Nightly Build Update Site" name="AllFeatures">
-		<description>JBoss Tools Server Nightly Build Update Site: contains all features in this build.</description>
+	<category-def label="WildFly Tools" name="AllFeatures">
+		<description>WildFly Tools: server adapter, JMX, archives, runtime detection and foundation.</description>
 	</category-def>
 	
 	<feature id="org.jboss.ide.eclipse.as.feature">
